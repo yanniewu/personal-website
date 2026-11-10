@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yannie Wu — Software Engineer</title>
+<meta name="description" content="Yannie Wu: software engineer with AWS AI/ML experience. Resume, projects, and a few things I like.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2236%22 fill=%22%2366023c%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f4ee; --ink:#18181c; --muted:#6d6a63; --line:#d9d5ca;
+  --pink:#ff5c8a; --blue:#2f4bff;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:15px/1.65 var(--mono);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{font:italic 26px/1 var(--serif);text-decoration:none}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--ink);border-radius:999px;padding:3px 14px;text-decoration:none;font-size:13px;background:var(--paper);transition:background .15s,color .15s}
+.pill:hover{background:var(--ink);color:var(--paper)}
+
+/* hero */
+.hero{padding:40px 0 20px;position:relative}
+.hero canvas{width:100%;height:340px;display:block;touch-action:pan-y}
+.hero h1{font:400 clamp(44px,8vw,104px)/.95 var(--serif);letter-spacing:-.02em;margin-top:8px}
+.hero h1 i{color:var(--blue)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tag{border:1px solid var(--ink);padding:1px 10px;border-radius:4px;font-size:12px}
+
+section{padding:72px 0 8px}
+h2{font:400 clamp(34px,5vw,56px)/1 var(--serif);margin-bottom:28px}
+h2 small{font:13px var(--mono);color:var(--muted);margin-left:10px;letter-spacing:0}
+
+/* about + principles */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about p+p{margin-top:14px}
+
+/* skills: plain ruled list */
+.skills{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;border-top:1px solid var(--ink)}
+.skills div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sub{font:italic 26px/1 var(--serif);margin:36px 0 12px}
+.aboutgrid{display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:start}
+.about{max-width:68ch}
+.photo{position:relative;aspect-ratio:4/5;border:1px solid var(--ink);background:#fff;transform:rotate(1.5deg);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:13px}
+.photo small{font-size:12px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.skills b{font:400 22px/1.2 var(--serif)}
+.skills span{color:var(--muted);font-size:13px;text-align:right;align-self:center}
+
+/* projects: tilted stickers */
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:34px 28px}
+.card{border:1px solid var(--ink);padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .2s;background:var(--c,#fff);color:var(--fg,var(--ink))}
+.card:nth-child(odd){transform:rotate(-1.2deg)}
+.card:nth-child(even){transform:rotate(1deg)}
+.card:hover,.card:focus-within{transform:rotate(0) translateY(-4px)}
+.card h3{font:400 30px/1.05 var(--serif)}
+.card .stack{font-size:12px;display:flex;gap:6px;flex-wrap:wrap}
+.card .stack span{border:1px solid currentColor;border-radius:999px;padding:0 9px}
+.card .links{margin-top:auto;display:flex;gap:16px;font-size:13px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+
+/* resume */
+.job{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--ink)}
+.job time{color:var(--muted);font-size:13px}
+.job h3{font:400 28px/1.1 var(--serif)}
+.job h3 span{font:italic 22px var(--serif);color:var(--blue)}
+.job ul{margin:8px 0 0 18px}
+.job li{margin-bottom:4px}
+.edu{border-top:1px solid var(--ink);padding-top:22px;display:grid;grid-template-columns:150px 1fr;gap:24px}
+
+/* hobbies: floating stickers */
+.stickers{display:flex;flex-wrap:wrap;gap:18px;padding:8px 0 24px}
+.sticker{padding:16px 22px;font:400 26px/1.1 var(--serif);border:1px solid var(--ink);background:var(--c);color:var(--fg,var(--ink));transform:rotate(var(--r));cursor:default;transition:transform .2s}
+.sticker small{display:block;font:12px var(--mono);margin-top:4px}
+.sticker:hover{transform:rotate(0) scale(1.05)}
+
+footer{margin-top:80px;border-top:1px solid var(--ink);padding:48px 0 64px}
+footer h2{margin-bottom:44px}
+.email{display:inline-block;font-size:17px;margin-bottom:22px}
+
+/* travel gallery */
+button.sticker{appearance:none;text-align:left;cursor:pointer}
+button.pill{font-family:inherit;cursor:pointer;color:var(--ink)}
+dialog{width:min(94vw,1000px);height:min(86vh,680px);max-width:none;max-height:none;margin:auto;padding:0;border:1px solid var(--ink);background:var(--paper);color:var(--ink);overflow:hidden;box-shadow:10px 10px 0 var(--ink)}
+dialog:focus-visible{outline:none}
+dialog[open]{display:flex;flex-direction:column;animation:pop .22s ease-out}
+dialog::backdrop{background:rgba(24,24,28,.55);backdrop-filter:blur(3px)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.gal-head{display:flex;align-items:center;gap:14px;padding:12px 14px;border-bottom:1px solid var(--ink)}
+.gal-stage{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:ew-resize}
+.gal-strip{position:absolute;left:0;top:0;height:100%;width:0;will-change:transform}
+.gal-card{position:absolute;top:50%;margin:0;transform:translateY(-54%);background:#fff;border:1px solid var(--ink);cursor:pointer;transition:width .3s,height .3s,left .35s cubic-bezier(.2,.7,.2,1),opacity .25s}
+.gal-card img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-card figcaption{position:absolute;top:calc(100% + 10px);left:0;right:0;font-size:12px;line-height:1.4}
+.gal-card.dim{opacity:.4}
+.gal-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted)}
+.gal-bar{display:flex;justify-content:center;align-items:center;gap:24px;padding:12px 14px 16px;border-top:1px solid var(--line)}
+.gal-info{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:13px;min-width:190px}
+.gal-info small{color:var(--muted);font-size:12px}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}.gal-card{transition:none}}
+@media (max-width:760px){
+  .gal-bar{gap:10px}.gal-info{min-width:0}
+  .two,.job,.edu{grid-template-columns:1fr;gap:10px}
+  .skills{grid-template-columns:1fr}
+  .aboutgrid{grid-template-columns:1fr}
+  .photo{max-width:260px}
+  .hero canvas{height:240px}
+}
+@media print{nav,.hero canvas{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Yannie Wu</a>
+    <div class="pills">
+      <a class="pill" href="#about">About</a>
+      <a class="pill" href="#skills">Skills</a>
+      <a class="pill" href="#projects">Projects</a>
+      <a class="pill" href="#resume">Resume</a>
+      <a class="pill" href="#hobbies">Hobbies</a>
+      <a class="pill" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <canvas id="dots" role="img" aria-label="Dots that spell hello and scatter away from your cursor"></canvas>
+    <h1>I’m Yannie, a software engineer who <i>builds with AI and loves the web.</i></h1>
+    <div class="tags">
+      <span class="tag">Fairfax, VA</span>
+      <span class="tag">Open to work</span>
+      <span class="tag">Full-stack</span><span class="tag">AI / ML</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="about">
+  <h2>About</h2>
+  <div class="aboutgrid">
+  <div class="about">
+      <p>I studied computer science at the University of Virginia, then joined AWS as an Associate Solutions Architect on the AI/ML team. There I built Amazon Bedrock workshops and a proof-of-concept telehealth platform that I pitched with a full architecture and cost analysis.</p>
+      <p>After that I took a year off to travel and volunteer with different communities. I’m back, and I’m building full-stack projects with Next.js, FastAPI, and vector search to sharpen my skills for my next engineering role.</p>
+  </div>
+  <figure class="photo">
+    <span>Your photo here<br><small>save as profile.jpg</small></span>
+    <img src="profile.jpg" alt="Portrait of Yannie Wu" onerror="this.remove()">
+  </figure>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills" id="skillGrid"></div>
+  <h3 class="sub">Certifications</h3>
+  <div class="skills" id="certs"></div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="proj" id="projGrid"></div>
+</section>
+
+<section id="resume">
+  <h2>Resume <small><a href="resume.pdf" download>download pdf</a></small></h2>
+  <div id="jobs"></div>
+  <div class="edu">
+    <time style="color:var(--muted);font-size:13px">2020 – 2024</time>
+    <div><h3 style="font:400 28px/1.1 var(--serif)">B.S. Computer Science, <span style="font:italic 22px var(--serif);color:var(--blue)">University of Virginia</span></h3>
+    <p>GPA 3.7/4.0. Coursework: Machine Learning, Operating Systems, Computer Architecture, Cybersecurity, Algorithms.</p></div>
+  </div>
+</section>
+
+<section id="hobbies">
+  <h2>Hobbies</h2>
+  <div class="stickers" id="stickers"></div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let’s talk.</h2>
+    <a class="email" href="mailto:yannie.leewu@gmail.com">yannie.leewu@gmail.com</a>
+    <div class="pills">
+      <a class="pill" href="https://github.com/yanniewu">GitHub</a>
+      <a class="pill" href="https://www.linkedin.com/in/yannie-wu/">LinkedIn</a>
+      <a class="pill" href="resume.pdf" download>Resume (PDF)</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="gallery" aria-label="Travel photos">
+  <div class="gal-head"><button class="pill" id="galClose" type="button">Close</button></div>
+  <div class="gal-stage" id="galStage"></div>
+  <div class="gal-bar">
+    <div class="gal-info"><span id="galCount" aria-live="polite"></span></div>
+  </div>
+</dialog>
+
+<script>
+/* ============ EDIT YOUR CONTENT HERE ============ */
+const CONTENT = {
+  hello: "hello",           // word drawn in dots in the hero (keep it short)
+  skills: [  
+    {n:"Python", note:"APIs, ML, automation"},
+    {n:"TypeScript", note:"Next.js, React"},
+    {n:"JavaScript", note:"Vite, React"},
+    {n:"React / Next.js", note:"full-stack apps"},
+    {n:"FastAPI", note:"REST backends"},
+    {n:"PostgreSQL", note:"Prisma, pgvector"},
+    {n:"AWS", note:"Bedrock, SageMaker, Lambda, S3"},
+    {n:"SQL", note:"Athena, Postgres"},
+    {n:"Java / C++", note:"coursework"},
+    {n:"Tailwind CSS", note:"UI styling"},
+    {n:"Git & GitHub", note:"daily"}
+  ],
+
+  certs: [
+    {n:"AWS Certified Solutions Architect", note:"Associate"},
+    {n:"AWS Certified Machine Learning", note:"Specialty"},
+    {n:"AWS Certified Security", note:"Specialty"},
+    {n:"AWS Certified AI Practitioner", note:"Foundational"}
+  ],
+
+  projects: [
+    {t:"Screenshot Inbox", d:"An AI screenshot manager. Gemini classifies each image, infers why you saved it, and writes searchable descriptions, so you can find screenshots in plain English with pgvector semantic search. Uploads go straight to Vercel Blob to get past serverless size limits.", s:["Next.js","TypeScript","PostgreSQL","Prisma","pgvector","Gemini"], c:"#66023C", live:"https://screenshot-inbox-zeta.vercel.app/", code:"https://github.com/yanniewu/screenshot-inbox"},
+    {t:"Concert Tracker", d:"Search concerts for several artists at once by location and date. A FastAPI backend handles geocoding, caching, retries, and Ticketmaster rate limits so results stay reliable.", s:["React","Vite","FastAPI","Python","Ticketmaster API"], c:"#C5D2F8", live:"https://concert-tracker-tau.vercel.app/", code:"https://github.com/yanniewu/concert-tracker/"}
+  ],
+
+  jobs: [
+    {when:"Sep 2025 – Sep 2026", role:"Career break", org:"Travel & volunteering", pts:[
+      "Traveled and volunteered with different communities and cultures.",
+      "Built Screenshot Inbox and Concert Tracker to get back into full-stack development."]},
+    {when:"May 2024 – Jul 2025", role:"Associate Solutions Architect, AI/ML", org:"Amazon Web Services", pts:[
+      "Built a Python workshop for Amazon Bedrock Agents showing three metadata-filtering approaches, with automated setup and cleanup.",
+      "Designed a proof-of-concept AI telehealth platform (video, chat, clinical notes, scheduling, identity verification) on Bedrock, S3, and Lambda.",
+      "Presented the business proposal with architecture, cost analysis, and deliverables."]},
+    {when:"May – Aug 2023", role:"Solutions Architect Intern, WWSO Analytics", org:"Amazon Web Services", pts:[
+      "Built a three-stage NLP pipeline on SageMaker with Flan-T5, Llama 2, and BART to extract topics and classify 10,000+ support records.",
+      "Delivered the results with S3, Athena SQL, and QuickSight dashboards."]},
+    {when:"May – Aug 2022", role:"Solutions Architect Intern, WWSO Analytics", org:"Amazon Web Services", pts:[
+      "Built an automated tool in Python and AWS services that parses error logs in real time and extracts their metadata.",
+      "Created a metrics reporting dashboard in OpenSearch and wrote a YAML CloudFormation template for automatic deployment.",
+      "Cut time spent on error log analysis by 90%."]}
+  ],
+
+  hobbies: [
+    {t:"Travel", s:"", c:"#66023C", r:-3, gallery:"travel"},
+    {t:"Skateboarding", s:"", c:"#C5D2F8", r:2},
+    {t:"Running", s:"", c:"#CAD183", r:-1.5},
+    {t:"Hiking", s:"", c:"#66023C", r:3},
+    {t:"Concerts", s:"", c:"#C5D2F8", r:-2},
+    {t:"Drawing", s:"", c:"#CAD183", r:1.5}
+  ]
+};
+/* ================================================= */
+
+const $ = id => document.getElementById(id);
+const fg = c => c === "#66023C" ? "var(--paper)" : "var(--ink)";
+const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+$("skillGrid").innerHTML = CONTENT.skills.map(k =>
+  `<div><b>${esc(k.n)}</b><span>${esc(k.note||"")}</span></div>`).join("");
+
+$("certs").innerHTML = CONTENT.certs.map(k =>
+  `<div><b>${esc(k.n)}</b><span>${esc(k.note)}</span></div>`).join("");
+
+$("projGrid").innerHTML = CONTENT.projects.map(p =>
+  `<article class="card" style="--c:${p.c};--fg:${fg(p.c)}"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
+   <div class="stack">${p.s.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+   <div class="links">${p.live?`<a href="${p.live}">Live site</a>`:""}${p.code?`<a href="${p.code}">Source code</a>`:""}</div></article>`).join("");
+
+$("jobs").innerHTML = CONTENT.jobs.map(j =>
+  `<div class="job"><time>${esc(j.when)}</time><div><h3>${esc(j.role)}, <span>${esc(j.org)}</span></h3>
+   <ul>${j.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`).join("");
+
+$("stickers").innerHTML = CONTENT.hobbies.map(h => {
+  const open = h.gallery ? `button type="button" data-gallery="${h.gallery}"` : "div";
+  return `<${open} class="sticker" style="--c:${h.c};--fg:${fg(h.c)};--r:${h.r}deg">${esc(h.t)}${h.s?`<small>${esc(h.s)}</small>`:""}</${h.gallery?"button":"div"}>`;
+}).join("");
+
+/* ---- dot-matrix hero: the word is built from dots that dodge your cursor ---- */
+(function(){
+  const cv = $("dots"), ctx = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let dots = [], W, H, mouse = {x:-999,y:-999};
+  const GAP = innerWidth < 760 ? 7 : 9;
+
+  function build(){
+    const dpr = devicePixelRatio || 1;
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const off = document.createElement("canvas"); off.width = W; off.height = H;
+    const o = off.getContext("2d");
+    let size = H*1.15;
+    o.font = `italic ${size}px "Instrument Serif", Georgia, serif`;
+    while (o.measureText(CONTENT.hello).width > W*0.96) { size *= .94; o.font = `italic ${size}px "Instrument Serif", Georgia, serif`; }
+    o.textAlign = "center"; o.textBaseline = "alphabetic";
+    o.fillText(CONTENT.hello, W/2, H*0.82);
+    const data = o.getImageData(0,0,W,H).data;
+    dots = [];
+    for (let y=GAP/2; y<H; y+=GAP) for (let x=GAP/2; x<W; x+=GAP) {
+      if (data[((y|0)*W + (x|0))*4 + 3] > 120)
+        dots.push({hx:x, hy:y, x:still?x:Math.random()*W, y:still?y:Math.random()*H, vx:0, vy:0});
+    }
+  }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = "#66023c";
+    const R = 70;
+    for (const d of dots) {
+      const dx = d.x - mouse.x, dy = d.y - mouse.y, dist = Math.hypot(dx,dy);
+      if (dist < R && dist > 0) { const f = (R-dist)/R*3; d.vx += dx/dist*f; d.vy += dy/dist*f; }
+      d.vx += (d.hx-d.x)*0.06; d.vy += (d.hy-d.y)*0.06;
+      d.vx *= .82; d.vy *= .82; d.x += d.vx; d.y += d.vy;
+      ctx.beginPath(); ctx.arc(d.x, d.y, GAP*0.3, 0, 6.283); ctx.fill();
+    }
+    if (!still) requestAnimationFrame(frame);
+  }
+  function move(e){ const r = cv.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; mouse.x = p.clientX-r.left; mouse.y = p.clientY-r.top; }
+  cv.addEventListener("pointermove", move);
+  cv.addEventListener("pointerleave", () => { mouse.x = mouse.y = -999; });
+  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(build, 200); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { build(); frame(); });
+})();
+
+/* ---- travel photo carousel (photos come from travel/photos.json) ---- */
+(function(){
+  const dlg = $("gallery"), stage = $("galStage"), count = $("galCount");
+  const GAP = 18, PAD = 28;
+  let photos = null, cards = [], nat = [], strip = null, G = null, a = -1, sel = false, f = 0, cur = 0, tgt = 0, raf = 0;
+  const fmt = d => d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", {year:"numeric", month:"short", day:"numeric"}) : "";
+  const cap = p => [fmt(p.date), p.location].filter(Boolean).join(" · ");
+  async function load(){
+    if (photos) return photos;
+    try { const r = await fetch("travel/photos.json", {cache:"no-cache"}); photos = r.ok ? await r.json() : []; } catch (e) { photos = []; }
+    if (!photos.length && window.DEMO_PHOTOS) photos = window.DEMO_PHOTOS;
+    return photos;
+  }
+  function geom(){
+    const W = stage.clientWidth, H = stage.clientHeight, hb = Math.min(H*.6, 380);
+    const rs = photos.map((_, i) => nat[i] || 1.4), ws = rs.map(r => hb * r), hs = rs.map(() => hb);
+    if (sel) { let w = Math.min(W*.9, 1100), h = w / rs[a]; if (h > H*.7) { h = H*.7; w = h * rs[a]; } ws[a] = w; hs[a] = h; }
+    let x = 0; const xs = ws.map(w => { const v = x; x += w + GAP; return v; });
+    return {W, H, ws, hs, xs, total: x - GAP};
+  }
+  function setTarget(){
+    const span = G.W - 2*PAD;
+    tgt = sel ? G.W/2 - (G.xs[a] + G.ws[a]/2) : (G.total > span ? PAD - f * (G.total - span) : (G.W - G.total)/2);
+  }
+  const apply = () => { strip.style.transform = `translate3d(${cur}px,0,0)`; };
+  function tick(){
+    cancelAnimationFrame(raf);
+    const step = () => { cur += (tgt - cur) * .16; if (Math.abs(tgt - cur) < .3) cur = tgt; apply(); if (cur !== tgt && !sel) raf = requestAnimationFrame(step); };
+    step();
+  }
+  function layout(){
+    G = geom();
+    cards.forEach((c, i) => {
+      c.style.width = G.ws[i] + "px"; c.style.height = G.hs[i] + "px"; c.style.left = G.xs[i] + "px";
+      c.classList.toggle("dim", sel && i !== a);
+    });
+    strip.style.transition = sel ? "transform .35s cubic-bezier(.2,.7,.2,1)" : "none";
+    setTarget();
+    if (sel) { cur = tgt; apply(); } else tick();
+    count.textContent = sel ? `${a + 1} / ${photos.length}` : `${photos.length} photo${photos.length === 1 ? "" : "s"}`;
+  }
+  function render(){
+    sel = false; a = -1; f = 0;
+    if (!photos.length) { stage.innerHTML = '<div class="gal-empty">No photos yet. Add photos to the travel folder.</div>'; cards = []; count.textContent = ""; return; }
+    stage.innerHTML = '<div class="gal-strip">' + photos.map((p, i) => `<figure class="gal-card"><img src="${esc(p.src)}" alt="Travel photo ${i+1}" loading="lazy" decoding="async" draggable="false"><figcaption>${esc(cap(p))}</figcaption></figure>`).join("") + "</div>";
+    strip = stage.firstChild; cards = [...strip.children]; nat = [];
+    cards.forEach((c, i) => {
+      const im = c.querySelector("img");
+      const done = () => { if (im.naturalWidth) { nat[i] = im.naturalWidth / im.naturalHeight; layout(); } };
+      im.complete ? done() : im.addEventListener("load", done);
+    });
+    layout(); cur = tgt; apply();
+  }
+  function back(){
+    sel = false; G = geom();
+    const span = G.W - 2*PAD;
+    if (G.total > span) { const t = Math.max(PAD - (G.total - span), Math.min(PAD, G.W/2 - (G.xs[a] + G.ws[a]/2))); f = (PAD - t) / (G.total - span); }
+    layout();
+  }
+  document.addEventListener("click", async e => {
+    if (!e.target.closest("[data-gallery='travel']")) return;
+    dlg.showModal(); await load(); render();
+  });
+  const hover = e => {
+    if (!cards.length || sel) return;
+    const r = stage.getBoundingClientRect();
+    f = Math.max(0, Math.min(1, ((e.clientX - r.left) / r.width - .08) / .84));
+    setTarget(); tick();
+  };
+  stage.addEventListener("pointermove", hover);
+  stage.addEventListener("pointerdown", hover);
+  stage.addEventListener("click", e => {
+    if (!cards.length) return;
+    const c = e.target.closest(".gal-card"), i = cards.indexOf(c);
+    if (!c) { if (sel) back(); return; }
+    if (!sel) { sel = true; a = i; layout(); }
+    else if (i === a) back();
+    else { a = i; layout(); }
+  });
+  const go = k => { if (!cards.length) return; a = a < 0 ? (k > 0 ? 0 : photos.length - 1) : (a + k + photos.length) % photos.length; sel = true; layout(); };
+  $("galClose").onclick = () => dlg.close();
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
+  addEventListener("resize", () => { if (dlg.open && cards.length) layout(); });
+})();
+</script>
+</body>
+</html>
