@@ -165,8 +165,8 @@ dialog::backdrop{background:rgba(24,24,28,.55);backdrop-filter:blur(3px)}
   <h2>About</h2>
   <div class="aboutgrid">
   <div class="about">
-      <p>I studied computer science at the University of Virginia, then joined AWS as an Associate Solutions Architect on the AI/ML team. There I built Amazon Bedrock workshops and a proof-of-concept telehealth platform that I pitched with a full architecture and cost analysis.</p>
-      <p>After that I took a year off to travel and volunteer with different communities. I’m back, and I’m building full-stack projects with Next.js, FastAPI, and vector search to sharpen my skills for my next engineering role.</p>
+      <p>I graduated from the University of Virginia with a degree in computer science in 2024, then joined AWS as an Associate Solutions Architect on the AI/ML team. There,  I created prototypes and workshops for customers and built a strong foundation in cloud architecture and understanding customer needs.</p>
+      <p>After that I took a year off to travel and volunteer with different communities. Now, I’m back and I've been building full-stack projects to sharpen my skills. I'm excited to step into a software engineering role where I can build real products and continue to grow.</p>
   </div>
   <figure class="photo">
     <span>Your photo here<br><small>save as profile.jpg</small></span>
@@ -193,7 +193,8 @@ dialog::backdrop{background:rgba(24,24,28,.55);backdrop-filter:blur(3px)}
   <div class="edu">
     <time style="color:var(--muted);font-size:13px">2020 – 2024</time>
     <div><h3 style="font:400 28px/1.1 var(--serif)">B.S. Computer Science, <span style="font:italic 22px var(--serif);color:var(--blue)">University of Virginia</span></h3>
-    <p>GPA 3.7/4.0. Coursework: Machine Learning, Operating Systems, Computer Architecture, Cybersecurity, Algorithms.</p></div>
+    <p>GPA 3.7/4.0. </p>
+    <p> Coursework: Machine Learning, Operating Systems, Computer Architecture, Cybersecurity, Algorithms.</p></div>
   </div>
 </section>
 
@@ -258,16 +259,13 @@ const CONTENT = {
     {when:"Sep 2025 – Sep 2026", role:"Career break", org:"Travel & volunteering", pts:[
       "Traveled and volunteered with different communities and cultures.",
       "Built Screenshot Inbox and Concert Tracker to get back into full-stack development."]},
-    {when:"May 2024 – Jul 2025", role:"Associate Solutions Architect, AI/ML", org:"Amazon Web Services", pts:[
+    {when:"May 2024 – Jul 2025", location: "New York, New York", role:"Associate Solutions Architect, AI/ML", org:"Amazon Web Services", pts:[
       "Built a Python workshop for Amazon Bedrock Agents showing three metadata-filtering approaches, with automated setup and cleanup.",
-      "Designed a proof-of-concept AI telehealth platform (video, chat, clinical notes, scheduling, identity verification) on Bedrock, S3, and Lambda.",
-      "Presented the business proposal with architecture, cost analysis, and deliverables."]},
-    {when:"May – Aug 2023", role:"Solutions Architect Intern, WWSO Analytics", org:"Amazon Web Services", pts:[
-      "Built a three-stage NLP pipeline on SageMaker with Flan-T5, Llama 2, and BART to extract topics and classify 10,000+ support records.",
-      "Delivered the results with S3, Athena SQL, and QuickSight dashboards."]},
-    {when:"May – Aug 2022", role:"Solutions Architect Intern, WWSO Analytics", org:"Amazon Web Services", pts:[
-      "Built an automated tool in Python and AWS services that parses error logs in real time and extracts their metadata.",
-      "Created a metrics reporting dashboard in OpenSearch and wrote a YAML CloudFormation template for automatic deployment.",
+      "Designed a proof-of-concept AI telehealth platform (video, chat, clinical notes, scheduling, identity verification) on Bedrock, S3, and Lambda. Presented the business proposal with architecture, cost analysis, and deliverables."]},
+    {when:"May – Aug 2023", location: "New York, New York", role:"Solutions Architect Intern, WWSO Analytics", org:"Amazon Web Services", pts:[
+      "Built a three-stage NLP pipeline on SageMaker with Flan-T5, Llama 2, and BART to extract topics and classify 10,000+ support records. Delivered the results with S3, Athena SQL, and QuickSight dashboards."]},
+    {when:"May – Aug 2022", location: "New York, New York", role:"Solutions Architect Intern, WWSO Analytics", org:"Amazon Web Services", pts:[
+      "Built an automated tool in Python for real-time error log analysis. Created a metrics reporting dashboard in OpenSearch and wrote a YAML CloudFormation template for automatic deployment.",
       "Cut time spent on error log analysis by 90%."]}
   ],
 
@@ -297,7 +295,7 @@ $("projGrid").innerHTML = CONTENT.projects.map(p =>
    <div class="links">${p.live?`<a href="${p.live}">Live site</a>`:""}${p.code?`<a href="${p.code}">Source code</a>`:""}</div></article>`).join("");
 
 $("jobs").innerHTML = CONTENT.jobs.map(j =>
-  `<div class="job"><time>${esc(j.when)}</time><div><h3>${esc(j.role)}, <span>${esc(j.org)}</span></h3>
+  `<div class="job"><time>${esc(j.when)}<span class="job-location">${esc(j.location)}</span></time><div><h3>${esc(j.role)}, <span>${esc(j.org)}</span></h3>
    <ul>${j.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`).join("");
 
 $("stickers").innerHTML = CONTENT.hobbies.map(h => {
