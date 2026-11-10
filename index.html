@@ -90,7 +90,6 @@ h2 small{font:13px var(--mono);color:var(--muted);margin-left:10px;letter-spacin
 .job h3 span{font:italic 22px var(--serif);color:var(--blue)}
 .job ul{margin:8px 0 0 18px}
 .job li{margin-bottom:4px}
-.edu{border-top:1px solid var(--ink);padding-top:22px;display:grid;grid-template-columns:150px 1fr;gap:24px}
 
 /* hobbies: floating stickers */
 .stickers{display:flex;flex-wrap:wrap;gap:18px;padding:8px 0 24px}
@@ -127,7 +126,7 @@ dialog::backdrop{background:rgba(24,24,28,.55);backdrop-filter:blur(3px)}
 @media (prefers-reduced-motion:reduce){dialog[open]{animation:none}.gal-card{transition:none}}
 @media (max-width:760px){
   .gal-bar{gap:10px}.gal-info{min-width:0}
-  .two,.job,.edu{grid-template-columns:1fr;gap:10px}
+  .two,.job{grid-template-columns:1fr;gap:10px}
   .skills{grid-template-columns:1fr}
   .aboutgrid{grid-template-columns:1fr}
   .photo{max-width:260px}
@@ -196,12 +195,6 @@ dialog::backdrop{background:rgba(24,24,28,.55);backdrop-filter:blur(3px)}
 <section id="resume">
   <h2>Resume <small><a href="resume.pdf" download>download pdf</a></small></h2>
   <div id="jobs"></div>
-  <div class="edu">
-    <time style="color:var(--muted);font-size:13px">2020 – 2024</time>
-    <div><h3 style="font:400 28px/1.1 var(--serif)">B.S. Computer Science, <span style="font:italic 22px var(--serif);color:var(--blue)">University of Virginia</span></h3>
-    <p>GPA 3.7/4.0. </p>
-    <p> Coursework: Machine Learning, Operating Systems, Computer Architecture, Cybersecurity, Algorithms.</p></div>
-  </div>
 </section>
 
 <section id="hobbies">
@@ -272,7 +265,8 @@ const CONTENT = {
       "Built a three-stage NLP pipeline on SageMaker with Flan-T5, Llama 2, and BART to extract topics and classify 10,000+ support records. Delivered the results with S3, Athena SQL, and QuickSight dashboards."]},
     {when:"May – Aug 2022", location: "New York, New York", role:"Solutions Architect Intern, WWSO Analytics", org:"Amazon Web Services", pts:[
       "Built an automated tool in Python for real-time error log analysis. Created a metrics reporting dashboard in OpenSearch and wrote a YAML CloudFormation template for automatic deployment.",
-      "Cut time spent on error log analysis by 90%."]}
+      "Cut time spent on error log analysis by 90%."]},
+    {when: "2020-2024", location: "Charlottesville, VA", role: "B.S. Computer Science", org: "University of Virginia", pts: ["GPA: 3.7/4.0.", "Coursework: Machine Learning, Operating Systems, Computer Architecture, Cybersecurity, Algorithms."]}
   ],
 
   hobbies: [
