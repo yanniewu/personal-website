@@ -363,6 +363,7 @@ window.DEMO_PHOTOS = [{"src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//w
     if (photos) return photos;
     try { const r = await fetch("travel/photos.json", {cache:"no-cache"}); photos = r.ok ? await r.json() : []; } catch (e) { photos = []; }
     if (!photos.length && window.DEMO_PHOTOS) photos = window.DEMO_PHOTOS;
+    photos.sort((a, b) => new Date(b.date) - new Date(a.date));
     return photos;
   }
   function geom(){
