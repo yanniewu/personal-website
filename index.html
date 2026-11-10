@@ -80,6 +80,12 @@ h2 small{font:13px var(--mono);color:var(--muted);margin-left:10px;letter-spacin
 /* resume */
 .job{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--ink)}
 .job time{color:var(--muted);font-size:13px}
+.job-location {
+  display: block;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
 .job h3{font:400 28px/1.1 var(--serif)}
 .job h3 span{font:italic 22px var(--serif);color:var(--blue)}
 .job ul{margin:8px 0 0 18px}
@@ -295,7 +301,7 @@ $("projGrid").innerHTML = CONTENT.projects.map(p =>
    <div class="links">${p.live?`<a href="${p.live}">Live site</a>`:""}${p.code?`<a href="${p.code}">Source code</a>`:""}</div></article>`).join("");
 
 $("jobs").innerHTML = CONTENT.jobs.map(j =>
-  `<div class="job"><time>${esc(j.when)}<p> class="job-location">${esc(j.location)}</p></time><div><h3>${esc(j.role)}, <span>${esc(j.org)}</span></h3>
+  `<div class="job"><time>${esc(j.when)}<span class="job-location">${esc(j.location)}</span></time><div><h3>${esc(j.role)}, <span>${esc(j.org)}</span></h3>
    <ul>${j.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`).join("");
 
 $("stickers").innerHTML = CONTENT.hobbies.map(h => {
