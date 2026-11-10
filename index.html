@@ -256,7 +256,7 @@ const CONTENT = {
   ],
 
   jobs: [
-    {when:"Sep 2025 – Sep 2026", role:"Career break", org:"Travel & volunteering", pts:[
+    {when:"Sep 2025 – Sep 2026", location: "", role:"Career break", org:"Travel & volunteering", pts:[
       "Traveled and volunteered with different communities and cultures.",
       "Built Screenshot Inbox and Concert Tracker to get back into full-stack development."]},
     {when:"May 2024 – Jul 2025", location: "New York, New York", role:"Associate Solutions Architect, AI/ML", org:"Amazon Web Services", pts:[
@@ -295,7 +295,7 @@ $("projGrid").innerHTML = CONTENT.projects.map(p =>
    <div class="links">${p.live?`<a href="${p.live}">Live site</a>`:""}${p.code?`<a href="${p.code}">Source code</a>`:""}</div></article>`).join("");
 
 $("jobs").innerHTML = CONTENT.jobs.map(j =>
-  `<div class="job"><time>${esc(j.when)}<span class="job-location">${esc(j.location)}</span></time><div><h3>${esc(j.role)}, <span>${esc(j.org)}</span></h3>
+  `<div class="job"><time>${esc(j.when)}<p> class="job-location">${esc(j.location)}</p></time><div><h3>${esc(j.role)}, <span>${esc(j.org)}</span></h3>
    <ul>${j.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`).join("");
 
 $("stickers").innerHTML = CONTENT.hobbies.map(h => {
