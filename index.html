@@ -32,6 +32,11 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px
 .pill:hover{background:var(--ink);color:var(--paper)}
 
 /* hero */
+.banner {
+  width: 100%;
+  height: clamp(220px, 28vw, 520px);
+  background: url("banner.jpg") center / cover no-repeat;
+}
 .hero{padding:40px 0 20px;position:relative}
 .hero {
   background-image: url("/images/hello-flower.jpeg");
@@ -156,8 +161,8 @@ dialog::backdrop{background:rgba(24,24,28,.55);backdrop-filter:blur(3px)}
 </nav>
 
 <header class="hero" id="top">
+  <div class="banner" role="img" aria-label="Flower banner that says hello"></div>
   <div class="wrap">
-    
     <h1>I’m Yannie, a software engineer focused on <i>AI and full-stack development.</i></h1>
     <div class="tags">
       <span class="tag">Fairfax, VA</span>
