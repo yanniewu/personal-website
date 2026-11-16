@@ -1,10 +1,20 @@
-// Scans the travel/ folder and writes travel/photos.json for the site.
-// Layout: travel/<Place name>/photo.jpg  -> location = "Place name"
-//         travel/photo.jpg               -> no location
+// Build step for Vercel: optimizes travel photos and assembles the deployable site in dist/.
+//   travel/<Place name>/photo.jpg -> location = "Place name"
+//   travel/photo.jpg              -> no location
 // The date comes from each photo's EXIF "date taken". No renaming needed.
+// Originals stay in the repo but are never deployed: the site only gets resized
+// .webp copies plus travel/photos.json.
 const fs = require("fs"), path = require("path");
-const root = path.join(__dirname, "..", "travel");
+const sharp = require("sharp");
+
+const ROOT = path.join(__dirname, "..");
+const SRC = path.join(ROOT, "travel");
+const DIST = path.join(ROOT, "dist");
+const OUT = path.join(DIST, "travel");
 const IMG = /\.(jpe?g|png|webp|gif|avif)$/i;
+const FULL = 1600, THUMB = 800;
+// everything else in the repo root (index.html, resume.pdf, ...) is copied into dist/
+const SKIP = new Set(["node_modules", "dist", "scripts", "travel", "package.json", "package-lock.json", "vercel.json", "README.md"]);
 
 function exifDate(file) {
   if (!/\.jpe?g$/i.test(file)) return "";
@@ -36,23 +46,60 @@ function tiffDate(b, o) {
   return m ? `${m[1]}-${m[2]}-${m[3]}` : "";
 }
 
-const out = [];
-if (fs.existsSync(root)) {
-  const add = (dir, rel, location) => {
+async function addPhoto(dir, rel, location, f, out, used) {
+  const input = path.join(dir, f);
+  let name = f.replace(/\.\w+$/, "");
+  while (used.has([...rel, name].join("/"))) name += "_"; // a.jpg + a.png in one folder
+  used.add([...rel, name].join("/"));
+
+  const outDir = path.join(OUT, ...rel);
+  fs.mkdirSync(outDir, { recursive: true });
+  const base = sharp(input, { failOn: "none" }).rotate(); // .rotate() applies the EXIF orientation
+  const full = await base.clone()
+    .resize({ width: FULL, height: FULL, fit: "inside", withoutEnlargement: true })
+    .webp({ quality: 78 }).toFile(path.join(outDir, name + ".webp"));
+  await base.clone()
+    .resize({ width: THUMB, height: THUMB, fit: "inside", withoutEnlargement: true })
+    .webp({ quality: 70 }).toFile(path.join(outDir, name + ".thumb.webp"));
+
+  const url = n => "travel/" + [...rel, n].map(encodeURIComponent).join("/");
+  out.push({
+    src: url(name + ".webp"),
+    thumb: url(name + ".thumb.webp"),
+    width: full.width,
+    height: full.height,
+    location,
+    date: exifDate(input),
+  });
+}
+
+(async () => {
+  fs.rmSync(DIST, { recursive: true, force: true });
+  fs.mkdirSync(OUT, { recursive: true });
+
+  for (const n of fs.readdirSync(ROOT)) {
+    if (SKIP.has(n) || n.startsWith(".")) continue;
+    fs.cpSync(path.join(ROOT, n), path.join(DIST, n), { recursive: true });
+  }
+
+  const out = [], used = new Set(), queue = [];
+  const scan = (dir, rel, location) => {
     for (const f of fs.readdirSync(dir)) {
-      if (!IMG.test(f)) continue;
-      out.push({
-        src: "travel/" + [...rel, f].map(encodeURIComponent).join("/"),
-        location,
-        date: exifDate(path.join(dir, f)),
-      });
+      if (IMG.test(f)) queue.push([dir, rel, location, f]);
+      else if (/\.hei[cf]$/i.test(f)) console.warn(`skipped ${f}: export HEIC photos as JPEG first`);
     }
   };
-  add(root, [], "");
-  for (const d of fs.readdirSync(root, { withFileTypes: true }))
-    if (d.isDirectory()) add(path.join(root, d.name), [d.name], d.name);
-}
-out.sort((x, y) => (x.date || "9").localeCompare(y.date || "9") || x.src.localeCompare(y.src));
-fs.mkdirSync(root, { recursive: true });
-fs.writeFileSync(path.join(root, "photos.json"), JSON.stringify(out, null, 1));
-console.log(`travel/photos.json: ${out.length} photo(s)`);
+  if (fs.existsSync(SRC)) {
+    scan(SRC, [], "");
+    for (const d of fs.readdirSync(SRC, { withFileTypes: true }))
+      if (d.isDirectory()) scan(path.join(SRC, d.name), [d.name], d.name);
+  }
+  for (const [dir, rel, location, f] of queue) {
+    try { await addPhoto(dir, rel, location, f, out, used); }
+    catch (e) { console.warn(`skipped ${f}: ${e.message}`); } // one bad file shouldn't fail the deploy
+  }
+
+  out.sort((x, y) => (x.date || "9").localeCompare(y.date || "9") || x.src.localeCompare(y.src));
+  fs.writeFileSync(path.join(OUT, "photos.json"), JSON.stringify(out, null, 1));
+  console.log(`travel/photos.json: ${out.length} photo(s)`);
+})();

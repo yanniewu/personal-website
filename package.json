@@ -1,0 +1,7 @@
+{
+  "name": "personal-website",
+  "private": true,
+  "dependencies": {
+    "sharp": "^0.34.0"
+  }
+}
