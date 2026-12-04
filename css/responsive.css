@@ -4,5 +4,5 @@
   .two,.job{grid-template-columns:1fr;gap:10px}
   .skills{grid-template-columns:1fr}
   .aboutgrid{grid-template-columns:1fr}
-  .photo{max-width:260px}
+  .photo{max-width:310px}
 }

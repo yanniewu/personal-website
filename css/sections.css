@@ -2,7 +2,7 @@
 .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .about p+p{margin-top:14px}
 .about{max-width:68ch}
-.aboutgrid{display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:start}
+.aboutgrid{display:grid;grid-template-columns:1fr 330px;gap:48px;align-items:start}
 
 /* profile photo frame (the interactive part lives in star-photo.css) */
 .photo{
