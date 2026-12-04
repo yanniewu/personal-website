@@ -40,3 +40,5 @@
 /* the holes in the photo fade closed when everything resets */
 .star-hole{transition:opacity 650ms ease}
 .star-hole.healing{opacity:0}
+
+.photo-placeholder{display:none}
