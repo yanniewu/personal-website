@@ -1,25 +1,30 @@
 /* Click the profile photo: a star is cut out where you click and flies to the nearest edge.
-   Up to 15 stars. After 3 minutes with no clicks the stars fade and the photo heals. */
+   Up to 15 stars, each at a random angle. After 3 minutes with no clicks the stars fade
+   and the photo heals. */
 
-const STAR_SIZE = 42;          // px
+const STAR_SIZE = 30;          // px
 const FLIGHT_DURATION = 850;   // ms (each star varies a little)
 const RESET_DELAY = 180_000;   // 3 minutes of no clicking
 const FADE_DURATION = 650;     // ms, keep in sync with star-photo.css
-const MAX_STARS = 15;
+const MAX_STARS = 30;
 const MIN_GAP = 40;            // how far outside the border a star can land (px)
 const MAX_GAP = 110;
+const INNER_RATIO = 0.38;      // how "pointy" the star is (smaller = pointier)
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 const rand = (min, max) => Math.random() * (max - min) + min;
-const sign = () => (Math.random() < 0.5 ? -1 : 1);
 
-function starPoints(cx, cy, outer, inner) {
+// 10 points of a star, rotated by `rot` radians
+function starVertices(cx, cy, outer, inner, rot) {
   return Array.from({ length: 10 }, (_, i) => {
-    const angle = (Math.PI * i) / 5 - Math.PI / 2;
+    const angle = (Math.PI * i) / 5 - Math.PI / 2 + rot;
     const r = i % 2 === 0 ? outer : inner;
-    return `${cx + Math.cos(angle) * r},${cy + Math.sin(angle) * r}`;
-  }).join(" ");
+    return [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r];
+  });
 }
+
+const svgPoints = (v) => v.map(([x, y]) => `${x},${y}`).join(" ");
+const cssPolygon = (v) => `polygon(${v.map(([x, y]) => `${x}% ${y}%`).join(",")})`;
 
 export function initStarPhoto(root) {
   const button = root.querySelector(".star-photo-button");
@@ -30,7 +35,7 @@ export function initStarPhoto(root) {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (img.complete) {
-    img.naturalWidth ? setup() : img.remove(); // missing photo -> placeholder text shows
+    img.naturalWidth ? setup() : img.remove();
   } else {
     img.addEventListener("load", setup, { once: true });
     img.addEventListener("error", () => img.remove(), { once: true });
@@ -103,16 +108,19 @@ export function initStarPhoto(root) {
       const x = ip.x * s + ox;                  // position inside the frame, in px
       const y = ip.y * s + oy;
 
+      // a random angle for this star's shape (used for the hole AND the flying star)
+      const rot = rand(0, (Math.PI * 2) / 5);   // stars repeat every 72 degrees
+
       // 1. cut the star hole into the photo
       const radius = STAR_SIZE / 2 / s;
       const hole = document.createElementNS(SVG_NS, "polygon");
       hole.setAttribute("class", "star-hole");
-      hole.setAttribute("points", starPoints(ip.x, ip.y, radius, radius * 0.38));
+      hole.setAttribute("points", svgPoints(starVertices(ip.x, ip.y, radius, radius * INNER_RATIO, rot)));
       hole.setAttribute("fill", "black");
       mask.appendChild(hole);
       holes.push(hole);
 
-      // 2. a star-shaped copy of that piece of the photo
+      // 2. a star-shaped copy of that piece of the photo, with the same angle
       const star = document.createElement("div");
       star.className = "star-fragment";
       star.style.left = `${x - STAR_SIZE / 2}px`;
@@ -125,36 +133,27 @@ export function initStarPhoto(root) {
       face.style.backgroundImage = `url("${src}")`;
       face.style.backgroundSize = `${natW * s}px ${natH * s}px`;
       face.style.backgroundPosition = `${ox - (x - STAR_SIZE / 2)}px ${oy - (y - STAR_SIZE / 2)}px`;
+      face.style.clipPath = cssPolygon(starVertices(50, 50, 50, 50 * INNER_RATIO, rot));
       star.appendChild(face);
       layer.appendChild(star);
       stars.push(star);
 
-      // 3. fly toward the closest border and land a random distance outside it
+      // 3. fly (flat, no tilt) toward the closest border and land a random distance outside it
       const edges = [["top", y], ["right", W - x], ["bottom", H - y], ["left", x]];
       const [edge] = edges.reduce((p, q) => (p[1] < q[1] ? p : q));
       const gap = rand(MIN_GAP, MAX_GAP);
       const drift = rand(-35, 35); // slide a bit along the border too
 
       let dx = 0, dy = 0;
-      if (edge === "top")    { dy = -(y + STAR_SIZE / 2 + gap);        dx = drift; }
-      if (edge === "bottom") { dy = H - y + STAR_SIZE / 2 + gap;       dx = drift; }
-      if (edge === "left")   { dx = -(x + STAR_SIZE / 2 + gap);        dy = drift; }
-      if (edge === "right")  { dx = W - x + STAR_SIZE / 2 + gap;       dy = drift; }
-
-      const tiltX = rand(35, 70) * sign();
-      const tiltY = rand(35, 70) * sign();
-      const spin = rand(-45, 45);
+      if (edge === "top")    { dy = -(y + STAR_SIZE / 2 + gap);   dx = drift; }
+      if (edge === "bottom") { dy = H - y + STAR_SIZE / 2 + gap;  dx = drift; }
+      if (edge === "left")   { dx = -(x + STAR_SIZE / 2 + gap);   dy = drift; }
+      if (edge === "right")  { dx = W - x + STAR_SIZE / 2 + gap;  dy = drift; }
 
       star.animate(
         [
-          { transform: "translate3d(0,0,0) rotateX(0) rotateY(0) rotateZ(0) scale(1)" },
-          {
-            transform: `translate3d(${dx * 0.5}px,${dy * 0.5}px,60px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) rotateZ(${spin * 0.6}deg) scale(1.3)`,
-            offset: 0.5,
-          },
-          {
-            transform: `translate3d(${dx}px,${dy}px,0) rotateX(${tiltX * 0.25}deg) rotateY(${tiltY * 0.25}deg) rotateZ(${spin}deg) scale(1)`,
-          },
+          { transform: "translate(0,0) scale(1)" },
+          { transform: `translate(${dx}px,${dy}px) scale(1)` },
         ],
         {
           duration: reduceMotion ? 0 : FLIGHT_DURATION + rand(-120, 120),
