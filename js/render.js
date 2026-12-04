@@ -33,10 +33,10 @@ export function renderContent() {
       const attrs = h.gallery
         ? ` type="button" data-gallery="${h.gallery}"`
         : h.run
-        ? ` type="button" data-run="1"`
-        : h.art
-        ? ` type="button" data-run="1"`
-        : "";
+          ? ` type="button" data-run="1"`
+          : h.art
+            ? ` type="button" data-art="1"`
+            : "";
       return `<${tag}${attrs} class="sticker" style="--c:${h.c};--fg:${fg(h.c)};--r:${h.r}deg">${esc(h.t)}${h.s ? `<small>${esc(h.s)}</small>` : ""}</${tag}>`;
     })
     .join("");
