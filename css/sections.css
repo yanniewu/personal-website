@@ -8,7 +8,6 @@
 .photo{
   position:relative;top:-0.75in;z-index:2;
   aspect-ratio:6/7;
-  border:1px solid var(--ink);
   background:var(--paper);   /* same as the page, so holes look like real cutouts */
   transform:rotate(1.5deg);
   /* no overflow:hidden here, so the stars can fly outside the frame */
