@@ -52,3 +52,14 @@ button.sticker{appearance:none;text-align:left;cursor:pointer}
 footer{margin-top:80px;border-top:1px solid var(--ink);padding:48px 0 64px}
 footer h2{margin-bottom:44px}
 .email{display:inline-block;font-size:17px;margin-bottom:22px}
+
+/* button shadow */
+button.sticker{box-shadow:-4px 4px 0 var(--ink)}   /* left 4px, down 4px, no blur */
+button.sticker:hover{
+  transform:rotate(0) translate(-2px,2px);
+  box-shadow:-2px 2px 0 var(--ink);   /* moves toward the shadow, like pressing in */
+}
+button.sticker:active{
+  transform:rotate(0) translate(-4px,4px);
+  box-shadow:0 0 0 var(--ink);
+}
