@@ -1,0 +1,3 @@
+/* running horse */
+.horse-lane{position:absolute;left:0;width:100%;overflow:hidden;pointer-events:none;z-index:20}
+.horse-lane canvas{position:absolute;left:0;bottom:0;display:block;will-change:transform}

@@ -1,0 +1,42 @@
+/* Click the profile photo -> a star pops out and flies to the nearest edge */
+
+.star-photo{position:absolute;inset:0}
+
+.star-photo-button{
+  position:absolute;inset:0;
+  display:block;padding:0;border:0;background:none;
+  overflow:hidden;               /* crops the photo itself, NOT the flying stars */
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.star-photo-image{
+  position:absolute;inset:0;
+  width:100%;height:100%;display:block;
+  object-fit:cover;              /* only affects the <img> shown before the SVG takes over */
+}
+
+/* holds the flying stars; sits above the page and lets clicks through */
+.star-layer{
+  position:absolute;inset:0;z-index:5;
+  pointer-events:none;
+  perspective:800px;             /* gives the stars their 3D tilt */
+}
+
+.star-fragment{
+  position:absolute;
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));
+  transition:opacity 650ms ease;
+}
+.star-fragment.star-fading{opacity:0}
+
+.star-fragment-face{
+  width:100%;height:100%;
+  background-repeat:no-repeat;
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 93%,50% 71%,21% 93%,32% 57%,2% 35%,39% 35%);
+}
+
+/* the holes in the photo fade closed when everything resets */
+.star-hole{transition:opacity 650ms ease}
+.star-hole.healing{opacity:0}

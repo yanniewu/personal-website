@@ -1,0 +1,57 @@
+/* about */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about p+p{margin-top:14px}
+.about{max-width:68ch}
+.aboutgrid{display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:start}
+
+/* profile photo frame (the interactive part lives in star-photo.css) */
+.photo{
+  position:relative;top:-0.75in;z-index:2;
+  aspect-ratio:6/7;
+  border:1px solid var(--ink);background:#fff;
+  transform:rotate(1.5deg);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  color:var(--muted);font-size:13px;
+  /* no overflow:hidden here, so the stars can fly outside the frame */
+}
+.photo small{font-size:12px}
+
+/* skills: plain ruled list */
+.skills{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;border-top:1px solid var(--ink)}
+.skills div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.skills b{font:400 22px/1.2 var(--serif)}
+.skills span{color:var(--muted);font-size:13px;text-align:right;align-self:center}
+.sub{font:italic 26px/1 var(--serif);margin:36px 0 12px}
+
+/* projects: tilted stickers */
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:34px 28px}
+.card{border:1px solid var(--ink);padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .2s;background:var(--c,#fff);color:var(--fg,var(--ink))}
+.card:nth-child(odd){transform:rotate(-1.2deg)}
+.card:nth-child(even){transform:rotate(1deg)}
+.card:hover,.card:focus-within{transform:rotate(0) translateY(-4px)}
+.card h3{font:400 30px/1.05 var(--serif)}
+.card .stack{font-size:12px;display:flex;gap:6px;flex-wrap:wrap}
+.card .stack span{border:1px solid currentColor;border-radius:999px;padding:0 9px}
+.card .links{margin-top:auto;display:flex;gap:16px;font-size:13px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+
+/* resume */
+.job{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--ink)}
+.job time{color:var(--muted);font-size:13px}
+.job-location{display:block;font-family:inherit;font-size:inherit;font-weight:inherit}
+.job h3{font:400 28px/1.1 var(--serif)}
+.job h3 span{font:italic 22px var(--serif);color:var(--blue)}
+.job ul{margin:8px 0 0 18px}
+.job li{margin-bottom:4px}
+
+/* hobbies: floating stickers */
+.stickers{display:flex;flex-wrap:wrap;gap:18px;padding:8px 0 24px}
+.sticker{padding:16px 22px;font:400 26px/1.1 var(--serif);border:1px solid var(--ink);background:var(--c);color:var(--fg,var(--ink));transform:rotate(var(--r));cursor:default;transition:transform .2s}
+.sticker small{display:block;font:12px var(--mono);margin-top:4px}
+.sticker:hover{transform:rotate(0) scale(1.05)}
+button.sticker{appearance:none;text-align:left;cursor:pointer}
+
+/* footer */
+footer{margin-top:80px;border-top:1px solid var(--ink);padding:48px 0 64px}
+footer h2{margin-bottom:44px}
+.email{display:inline-block;font-size:17px;margin-bottom:22px}

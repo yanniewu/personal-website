@@ -1,0 +1,18 @@
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;max-width:none;padding-left:30px;padding-right:30px}
+.logo{font:italic 26px/1 var(--serif);text-decoration:none}
+
+/* hero */
+.banner{
+  width:100%;
+  aspect-ratio:32 / 9;
+  max-height:320px;
+  background:url("/images/banner.jpeg") center / cover no-repeat;
+}
+.hero{padding:0 0 20px;position:relative}
+.hero .wrap{padding-top:32px}
+.hero h1{font:300 clamp(34px,calc(8vw - 10px),72px)/.95 var(--serif);letter-spacing:-.02em;margin-top:8px}
+.hero h1 i{color:var(--blue)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tag{border:1px solid var(--ink);padding:1px 10px;border-radius:4px;font-size:12px}
