@@ -7,7 +7,7 @@
   overflow:auto;
 }
 #artModal::backdrop{background:rgba(0,0,0,.55)}
-.art-body{padding:20px}
+.art-body{padding:20px 20px 8px}
 .art-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
 .art-head h3{font:400 30px/1.1 var(--serif)}
 #artVideo{display:block;width:100%;max-height:70vh;background:#000}
