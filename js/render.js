@@ -29,10 +29,12 @@ export function renderContent() {
 
   $("stickers").innerHTML = CONTENT.hobbies
     .map((h) => {
-      const tag = h.gallery || h.run ? "button" : "div";
+      const tag = h.gallery || h.run || h.art ? "button" : "div";
       const attrs = h.gallery
         ? ` type="button" data-gallery="${h.gallery}"`
         : h.run
+        ? ` type="button" data-run="1"`
+        : h.art
         ? ` type="button" data-run="1"`
         : "";
       return `<${tag}${attrs} class="sticker" style="--c:${h.c};--fg:${fg(h.c)};--r:${h.r}deg">${esc(h.t)}${h.s ? `<small>${esc(h.s)}</small>` : ""}</${tag}>`;

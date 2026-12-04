@@ -46,7 +46,7 @@ export const CONTENT = {
     {t:"Skateboarding", s:"", c:"#C5D2F8", r:2},
     {t:"Running", s:"", c:"#CAD183", r:-1.5, run:true},
     {t:"Hiking", s:"", c:"#66023C", r:3},
-    {t:"Art", s:"", c:"#C5D2F8", r:-2}
+    {t:"Art", s:"", c:"#C5D2F8", r:-2, art: true}
   ]
 };
 /* ================================================= */

@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/sections.css">
 <link rel="stylesheet" href="css/star-photo.css">
 <link rel="stylesheet" href="css/gallery.css">
+<link rel="stylesheet" href="css/art-modal.css">
 <link rel="stylesheet" href="css/horse.css">
 <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -106,6 +107,16 @@
   <div class="gal-stage" id="galStage"></div>
   <div class="gal-bar">
     <div class="gal-info"><span id="galCount" aria-live="polite"></span></div>
+  </div>
+</dialog>
+
+<dialog id="artModal" aria-labelledby="artModalTitle">
+  <div class="art-body">
+    <div class="art-head">
+      <h3 id="artModalTitle">Check out this animation I made!</h3>
+      <button class="pill" id="artClose" type="button">Close</button>
+    </div>
+    <video id="artVideo" controls playsinline preload="none" src="assets/animation.mp4"></video>
   </div>
 </dialog>
 
